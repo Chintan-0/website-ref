@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Merit Group · Menu options</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root{--navy:#0b1b3a;--deep:#07122b;--blue:#2f6bff;--teal:#19d3c5;--ink:#0b1b3a;--mute:#5a6782;--line:#e3e8f2;--paper:#f5f8fd;--head:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* gallery */
+.gal{min-height:100vh;background:var(--paper);padding:40px 20px 60px}
+.gal h1{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--head);text-align:center}
+.gal>p{text-align:center;color:var(--mute);margin-top:10px}
+.grid{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;margin-top:34px}
+.opt{width:315px;max-width:100%}
+.opt h2{font:700 1.15rem var(--head)}
+.opt p{color:var(--mute);font-size:.92rem;min-height:3em;margin:4px 0 12px}
+.opt iframe{display:block;width:100%;height:660px;border:8px solid var(--navy);border-radius:36px;background:#fff}
+.opt a{display:block;text-align:center;margin-top:12px;font-weight:600;color:var(--blue);padding:10px}
+
+/* demo page shared */
+html:has(body.a,body.b,body.c,body.d),.menu,.menu nav{scrollbar-width:none}
+.page{min-height:100vh;background:#fff;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.top img{height:26px}
+.hero{padding:56px 22px;text-align:center;color:#fff;background:linear-gradient(150deg,var(--deep),#173566)}
+.hero h3{font:800 2rem/1.15 var(--head)}.hero p{margin-top:12px;opacity:.8}
+.fill{padding:28px 22px;display:grid;gap:14px}.fill i{height:88px;border-radius:14px;background:var(--paper)}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(7,18,43,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.on .scrim{opacity:1;pointer-events:auto}
+.menu{position:fixed;z-index:40;visibility:hidden}
+.on .menu{visibility:visible}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;background:var(--blue);color:#fff;font:700 1rem var(--head)}
+.cta--line{background:transparent;border:1.5px solid rgba(127,140,170,.45);color:inherit}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary svg{transition:transform .25s}details[open] summary svg.chev{transform:rotate(180deg)}
+
+/* A: full screen */
+.a .scrim{display:none}
+.a .tog{width:46px;height:46px;border-radius:50%;background:var(--navy);position:relative}
+.tog i{position:absolute;left:14px;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,top .3s}
+.tog i:first-child{top:18px}.tog i:last-child{top:26px}
+.on .tog i:first-child{top:22px;transform:rotate(45deg)}.on .tog i:last-child{top:22px;transform:rotate(-45deg)}
+.a .menu{inset:64px 0 0;overflow:auto;padding:22px 24px 28px;color:#fff;background:radial-gradient(600px 400px at 100% 0,#173f8f,var(--deep) 70%);clip-path:circle(0 at calc(100% - 39px) -32px);transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility .55s;display:flex;flex-direction:column}
+.a.on .menu{clip-path:circle(150% at calc(100% - 39px) -32px)}
+.a .menu>nav>*{display:block;border-bottom:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(18px);transition:.4s}
+.a.on .menu>nav>*{opacity:1;transform:none}
+.a.on nav>:nth-child(1){transition-delay:.15s}.a.on nav>:nth-child(2){transition-delay:.2s}.a.on nav>:nth-child(3){transition-delay:.25s}.a.on nav>:nth-child(4){transition-delay:.3s}.a.on nav>:nth-child(5){transition-delay:.35s}
+.a nav>a,.a nav summary{font:700 1.75rem var(--head);padding:13px 0}
+.a details div{display:grid;padding:0 0 12px}.a details div a{padding:9px 0;color:#b8c6e4}
+.a .end{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+.a .end small{text-align:center;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);font-size:.66rem;margin-top:8px}
+
+/* B: bottom sheet */
+.pill{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font:700 .9rem var(--head)}
+.pill svg{width:18px;height:18px}
+.b .menu{left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(105%);transition:transform .45s cubic-bezier(.3,1,.4,1),visibility .45s}
+.b.on .menu{transform:none}
+.grab{width:42px;height:5px;border-radius:5px;background:#d3d9e6;margin:0 auto 12px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font:700 1.1rem var(--head)}
+.x{width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles a{display:grid;justify-items:center;gap:8px;padding:16px 4px;border-radius:16px;background:var(--paper);font-size:.82rem;font-weight:600}
+.tiles svg{color:var(--blue);width:26px;height:26px}
+.label{margin:18px 0 8px;font:700 .72rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-size:.86rem;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+
+/* C: side drawer */
+.c .menu{top:0;bottom:0;right:0;width:min(330px,86vw);background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .4s cubic-bezier(.3,1,.4,1),visibility .4s;border-radius:24px 0 0 24px;overflow:hidden}
+.c.on .menu{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px;background:var(--deep);color:#fff}
+.dh img{height:54px}.dh .x{background:rgba(255,255,255,.12)}
+.c nav{flex:1;overflow:auto;padding:12px}
+.c nav>a,.c nav summary{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:12px;font-weight:600}
+.c nav summary span{display:flex;align-items:center;gap:14px}
+.c nav svg{color:var(--blue)}.c nav a:hover,.c nav [aria-current]{background:#eaf0ff}
+.c details div{display:grid;margin-left:22px;border-left:2px solid var(--line);padding-left:14px}.c details div a{padding:9px 0;color:var(--mute);font-size:.93rem}
+.df{padding:14px 18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.df .cta--line{color:var(--ink)}
+
+/* D: bottom tab bar */
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:68px;padding:0 4px;border-radius:22px;background:var(--navy);color:#aebbd8;box-shadow:0 18px 36px -14px rgba(7,18,43,.6);max-width:520px;margin:0 auto}
+.bar>*{display:grid;justify-items:center;gap:3px;padding:11px 0 10px;font-size:.68rem;font-weight:600}
+.bar [aria-current],.bar [aria-expanded="true"]{color:#fff}
+.bar .mid{color:#fff;margin-top:-30px}
+.bar .mid b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--blue);border:4px solid #fff}
+.d .menu{left:10px;right:10px;bottom:88px;max-width:520px;margin:0 auto;background:#fff;border-radius:22px;padding:8px;box-shadow:0 24px 50px -16px rgba(7,18,43,.4);opacity:0;transform:translateY(14px) scale(.97);transition:.28s}
+.d.on .menu{opacity:1;transform:none}
+.d .menu a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:14px;font-weight:600}
+.d .menu a:hover{background:var(--paper)}.d .menu svg{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<svg style="display:none">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+  <symbol id="srv" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+  <symbol id="ind" viewBox="0 0 24 24"><path d="M4 20V9l5 3V9l5 3V5h6v15z"/></symbol>
+  <symbol id="job" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V5h6v3M4 13h16"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M5 8l7 5 7-5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></symbol>
+  <symbol id="hire" viewBox="0 0 24 24"><circle cx="10" cy="9" r="3.5"/><path d="M3 20c1-4 4-5.5 7-5.5 2 0 3 .5 4 1.200M18 7v6M15 10h6"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), v = q.get('v'), app = document.getElementById('app');
+  var F = '/final/', A = F + 'assets/logo/';
+  var info = {
+    a: ['1 · Full screen', 'Navy screen opens from the button. Large links, bold and simple.'],
+    b: ['2 · Bottom sheet', 'Slides up from the bottom with icon tiles. Easy to reach with a thumb.'],
+    c: ['3 · Side drawer', 'Panel from the right with icons and the two buttons pinned below.'],
+    d: ['4 · App bar', 'No burger at all. A bar stays at the bottom, with Hire in the middle.']
+  };
+  if (!info[v]) {
+    app.innerHTML = '<div class="gal"><h1>Choose a mobile menu</h1><p>Each one works. Tap inside a phone to try it.</p><div class="grid">' +
+      Object.keys(info).map(function (k) {
+        return '<section class="opt"><h2>' + info[k][0] + '</h2><p>' + info[k][1] + '</p><iframe title="' + info[k][0] + '" src="?v=' + k + '&open=1"></iframe><a href="?v=' + k + '">Open full screen</a></section>';
+      }).join('') + '</div></div>';
+    return;
+  }
+  function icon(n) { return '<svg aria-hidden="true"><use href="#' + n + '"/></svg>'; }
+  function link(href, n, text) { return '<a href="' + F + href + '" target="_top">' + (n ? icon(n) : '') + text + '</a>'; }
+  var inds = link('technology.html', '', 'Information Technology') + link('professional.html', '', 'Professional Services') + link('agriculture.html', '', 'Agriculture &amp; Agritech') + link('life-sciences.html', '', 'Biomedical &amp; Life Sciences');
+  var hire = '<a class="cta" href="' + F + 'contact.html" target="_top">Hire talent</a>';
+  var jobs = '<a class="cta cta--line" href="' + F + 'careers.html" target="_top">Find a role</a>';
+  var head = '', menu = '', bar = '';
+  if (v === 'a') {
+    head = '<button class="tog" data-t aria-label="Menu"><i></i><i></i></button>';
+    menu = '<nav>' + link('about.html', '', 'About') + link('services.html', '', 'Services') + '<details><summary>Industries <svg class="chev"><use href="#down"/></svg></summary><div>' + inds + '</div></details>' + link('careers.html', '', 'Careers') + link('contact.html', '', 'Contact') + '</nav><div class="end">' + hire + '<small>Excellence Across Industries</small></div>';
+  } else if (v === 'b') {
+    head = '<button class="pill" data-t>' + icon('grid') + 'Menu</button>';
+    menu = '<div class="grab"></div><div class="shead">Where to?<button class="x" data-t aria-label="Close">' + icon('close') + '</button></div><nav class="tiles">' +
+      link('index.html', 'home', 'Home') + link('about.html', 'info', 'About') + link('services.html', 'srv', 'Services') + link('careers.html', 'job', 'Careers') + link('contact.html', 'mail', 'Contact') + link('portal.html', 'user', 'Portal') +
+      '</nav><p class="label">Industries</p><div class="chips">' + inds + '</div><div class="two">' + hire + jobs.replace('cta--line', 'cta--line" style="color:var(--ink)') + '</div>';
+  } else if (v === 'c') {
+    head = '<button class="pill" data-t>Menu ' + icon('srv') + '</button>';
+    menu = '<div class="dh"><img src="' + A + 'logo-footer.png" alt="Merit Group"><button class="x" data-t aria-label="Close">' + icon('close') + '</button></div><nav>' +
+      link('index.html', 'home', 'Home') + link('about.html', 'info', 'About') + link('services.html', 'srv', 'Services') + '<details><summary><span>' + icon('ind') + 'Industries</span><svg class="chev"><use href="#down"/></svg></summary><div>' + inds + '</div></details>' + link('careers.html', 'job', 'Careers') + link('contact.html', 'mail', 'Contact') + link('portal.html', 'user', 'Candidate portal') +
+      '</nav><div class="df">' + hire + jobs + '</div>';
+  } else {
+    head = '<a class="pill" href="' + F + 'portal.html" target="_top">' + icon('user') + 'Sign in</a>';
+    menu = link('about.html', 'info', 'About Merit') + link('services.html', 'srv', 'Services') + link('contact.html', 'mail', 'Contact') + link('portal.html', 'user', 'Candidate portal') + link('how-it-works.html', 'grid', 'How it works');
+    bar = '<nav class="bar"><a href="' + F + 'index.html" target="_top" aria-current="page">' + icon('home') + 'Home</a><a href="' + F + 'industries.html" target="_top">' + icon('ind') + 'Industries</a><a class="mid" href="' + F + 'contact.html" target="_top"><b>' + icon('hire') + '</b>Hire</a><a href="' + F + 'careers.html" target="_top">' + icon('job') + 'Careers</a><button data-t>' + icon('dots') + 'More</button></nav>';
+  }
+  document.body.className = v;
+  app.innerHTML = '<div class="page"><header class="top"><img src="' + A + 'logo-header.png" alt="Merit Group">' + head + '</header><div class="hero"><h3>Excellence across industries.</h3><p>Sample page to try the menu.</p></div><div class="fill"><i></i><i></i><i></i></div></div><div class="scrim" data-t></div><div class="menu">' + menu + '</div>' + bar;
+  function set(on) {
+    document.body.classList.toggle('on', on);
+    app.querySelectorAll('button[data-t]:not(.x)').forEach(function (b) { b.setAttribute('aria-expanded', on); });
+  }
+  app.addEventListener('click', function (e) { if (e.target.closest('[data-t]')) set(!document.body.classList.contains('on')); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  set(q.get('open') === '1');
+})();
+</script>
+</body>
+</html>

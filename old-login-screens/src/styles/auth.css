@@ -1,0 +1,136 @@
+/* sign in, create account, forgot password */
+.auth{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh;min-height:100dvh;background:var(--paper)}
+.auth__brand{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px 48px;overflow:hidden;color:#fff;background:linear-gradient(155deg,#050b1c 0%,#0a2164 55%,#0f48c9 100%)}
+.auth__brand::after{content:"";position:absolute;right:-90px;bottom:-60px;width:420px;height:560px;background:url(./drop-mark.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.auth__brand>*{position:relative;z-index:1}
+.auth__logo img{width:170px}
+.auth__tag{margin:0 0 14px;font:700 .74rem var(--head);letter-spacing:.18em;text-transform:uppercase;color:#8fbaff}
+.auth__pitch h2{max-width:12ch;font-size:clamp(2rem,3.4vw,3rem);margin-bottom:26px}
+.auth__pitch ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:#cfdaf5}
+.auth__pitch li{display:flex;align-items:center;gap:12px}
+.auth__pitch li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(143,186,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3L16 8' fill='none' stroke='%238fbaff' stroke-width='2'/%3E%3C/svg%3E")}
+.auth__legal{margin:0;font-size:.82rem;color:#a9b6d3}
+.auth__legal a{color:inherit}
+.auth__main{display:flex;flex-direction:column;min-width:0;padding:24px}
+.auth__top{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.auth__mobilelogo{display:none}
+.auth__mobilelogo img{height:30px;width:auto}
+.auth__back{font:600 .9rem var(--head);text-decoration:none;color:var(--mute);padding:10px 0}
+.auth__back:hover{color:var(--blue)}
+.auth__card{width:100%;max-width:440px;margin:auto;flex:none;padding:36px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(7,18,43,.08)}
+.auth__card h1{font-size:1.9rem;margin:0 0 8px}
+.auth__card h1:focus{outline:0}
+.auth__sub{margin:0 0 22px;color:var(--mute)}
+.social{display:grid;gap:10px}
+.social button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid #d5ddec;border-radius:12px;background:#fff;color:var(--ink);font:600 .95rem var(--body);cursor:pointer;transition:background .15s,border-color .15s}
+.social button:hover{background:#f5f8fd;border-color:#b9c9ea}
+.social svg{width:18px;height:18px}
+.social .social__apple{background:#000;border-color:#000;color:#fff}
+.social .social__apple:hover{background:#1c1c1e}
+.auth__note{margin:10px 0 0;font-size:.84rem;color:#8a5a0b}
+.auth__note:empty{display:none}
+.auth__or{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:.8rem;color:var(--mute)}
+.auth__or::before,.auth__or::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld{margin-bottom:16px}
+.fld__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fld__head label{margin:0}
+.fld__head a{font-size:.84rem;font-weight:600;text-decoration:none}
+.fld__box{position:relative}
+.auth .fld__box input{border-width:1px}
+.auth .fld__box input[aria-invalid=true]{border-color:#c0362c}
+.fld__box:has(.fld__eye) input{padding-right:52px}
+.fld__eye{position:absolute;right:4px;top:50%;translate:0 -50%;width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:9px;background:none;color:var(--mute);cursor:pointer}
+.fld__eye:hover{color:var(--blue);background:#eef3ff}
+.fld__eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.fld__err{margin:6px 0 0;font-size:.84rem;color:#c0362c}
+.auth .check{display:flex;align-items:center;gap:10px;margin:0 0 4px;min-height:36px;font:400 .92rem var(--body);cursor:pointer}
+.auth .check input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--blue)}
+.auth__go{width:100%;justify-content:center;margin-top:14px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:-6px 0 14px}
+.meter i{height:4px;border-radius:4px;background:var(--line);transition:background .2s}
+.meter small{grid-column:1/-1;color:var(--mute);font-size:.8rem}
+.meter[data-score="1"] i:nth-child(-n+1){background:#d9534f}
+.meter[data-score="2"] i:nth-child(-n+2){background:#d99a2b}
+.meter[data-score="3"] i:nth-child(-n+3){background:#2f6bff}
+.meter[data-score="4"] i{background:#138a5a}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px;padding:4px;border-radius:13px;background:#eef2fa}
+.seg button{min-height:40px;padding:6px 8px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 .86rem var(--head);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(7,18,43,.1)}
+.auth__swap{margin:20px 0 0;text-align:center;font-size:.92rem;color:var(--mute)}
+.auth__swap a{font-weight:600}
+.auth__demo{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.78rem;color:var(--mute)}
+.auth__done{text-align:center}
+.auth__done>span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#eef3ff;color:var(--blue);font-size:1.7rem}
+.auth__done b{overflow-wrap:anywhere}
+@media (max-width:900px){
+  .auth{grid-template-columns:minmax(0,1fr)}
+  .auth__brand{display:none}
+  .auth__top{justify-content:space-between}
+  .auth__mobilelogo{display:block}
+  .auth__main{padding:16px}
+  .auth__card{margin:20px auto auto;padding:26px 20px}
+}
+.sheet__account{margin:14px 0 0;text-align:center;font-size:.9rem;color:var(--mute)}
+.sheet__account a{font-weight:600}
+/* laptops: keep the sign in card on one screen */
+@media (min-width:901px) and (max-height:900px){
+  .auth__main{padding:12px 24px 16px}
+  .auth__card{padding:24px 36px}
+  .social button{min-height:44px}
+  .auth__or{margin:14px 0}
+  .auth .fld__box input{min-height:44px}
+  .fld{margin-bottom:12px}
+  .auth__go{margin-top:8px}
+  .auth__swap{margin-top:14px}
+  .auth__demo{margin-top:12px;padding-top:10px}
+}
+/* sign up: wider card, fields side by side, so it is much shorter */
+@media (min-width:901px){
+  .auth{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .auth__brand{position:sticky;top:0;height:100vh;height:100dvh}
+  .auth__main{min-height:100vh;min-height:100dvh}
+  .auth.auth--wide{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .auth--wide .auth__card{max-width:700px;padding:28px 36px}
+  .auth--wide .auth__sub{margin-bottom:16px}
+  .auth--wide .seg{margin-bottom:12px}
+  .auth--wide .social{grid-template-columns:1fr 1fr}
+  .auth--wide .auth__or{margin:14px 0}
+  .auth--wide .auth__row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+  .auth--wide .fld{margin-bottom:12px}
+  .auth--wide .meter{margin-bottom:8px;grid-template-columns:repeat(4,1fr) auto;align-items:center}
+  .auth--wide .meter small{grid-column:auto}
+  .auth--wide .auth__go{margin-top:8px}
+  .auth--wide .auth__swap{margin-top:12px}
+  .auth--wide .auth__demo{margin-top:10px;padding-top:10px}
+}
+/* short laptop windows */
+@media (min-width:901px) and (max-height:760px){
+  .auth__top{position:absolute;right:24px;top:4px}
+  .auth__main{position:relative}
+  .auth__brand{padding:28px 40px;gap:16px}
+  .auth__logo img{width:120px}
+  .auth--wide .auth__main{padding:36px 24px 12px}
+  .auth--wide .auth__card{padding:18px 32px}
+  .auth--wide .auth__card h1{font-size:1.6rem;margin-bottom:2px}
+  .auth--wide .auth__sub{margin-bottom:10px}
+  .auth--wide .seg button{min-height:34px}
+  .auth--wide .social button,.auth--wide .auth .fld__box input{min-height:42px}
+  .auth--wide .fld__box input{min-height:42px}
+  .auth--wide .auth__or{margin:10px 0}
+  .auth--wide .auth__go{min-height:44px;padding-top:8px;padding-bottom:8px}
+  .auth--wide .auth__demo{border:0;padding-top:0;margin-top:6px}
+}
+/* both field headings the same height, with or without a link beside the label, so boxes line up */
+.auth .fld__head{height:24px;align-items:center}
+.auth .fld__head label,.auth .fld__head a{line-height:24px}
+/* equal halves on every account screen, each side's content centred in its half */
+@media (min-width:901px){
+  .auth,.auth.auth--wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .auth .auth__brand{padding-inline:max(40px,calc((100% - 460px) / 2))}
+  .auth--wide .auth__card{max-width:560px}
+}
+/* narrower halves keep the two columns, with tighter buttons */
+@media (min-width:901px) and (max-width:1099px){
+  .auth.auth--wide .auth__card{padding-inline:24px}
+  .auth--wide .social button{font-size:.8rem;gap:7px}
+}

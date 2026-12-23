@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merit Group Inc. · Compare every section</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--navy:#0a192f;--ink:#0b1b3a;--mute:#5a6a85;--line:#dfe6f1;--bg:#eef2f8;--blue:#2f6bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.intro{background:var(--navy);color:#fff;padding:34px 20px 30px}
+.wrap{max-width:1180px;margin:0 auto}
+.intro h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.12}
+.intro p{margin:0;max-width:62ch;color:#b9c4d8}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:10px 20px}
+.bar .wrap{display:flex;gap:12px;align-items:center}
+.row{display:flex;gap:12px;align-items:center}
+.jump{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.jump a{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:99px;font-size:.86rem;text-decoration:none;color:var(--ink);background:#fff;white-space:nowrap}
+.jump a:hover{border-color:var(--blue);color:var(--blue)}
+.picksbtn{flex:none;font-weight:600;font-size:.86rem;text-decoration:none}
+.group>.head{padding:46px 20px 18px;background:var(--bg)}
+.group h2{margin:0;font-size:clamp(1.3rem,3vw,1.8rem)}
+.group .head p{margin:4px 0 0;color:var(--mute)}
+.opt{margin:0}
+.opt header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 20px;background:var(--navy);color:#fff;border-top:4px solid var(--c)}
+.num{padding:3px 11px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:.84rem;white-space:nowrap}
+.name{font-weight:600;font-size:.95rem}
+.acts{display:flex;gap:14px;align-items:center;margin-left:auto}
+.acts a{font-size:.86rem;text-decoration:none;color:#b9c9ff}
+.pick{min-height:36px;padding:0 16px;border:2px solid var(--c);border-radius:9px;background:transparent;color:#fff;font:600 .86rem inherit;font-family:inherit;cursor:pointer}
+.pick[aria-pressed=true]{background:var(--c)}
+.view{position:relative;width:100%;overflow:hidden;background:#fff}
+.view iframe{display:block;width:100%;border:0}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:.9rem;background:#f4f7fb}
+.picks{max-width:1180px;margin:52px auto 0;padding:26px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.picks h2{margin:0 0 12px}
+.picks ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px}
+.picks li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.picks li span:last-child{color:var(--mute);text-align:right}
+.picks li.done span:last-child{color:var(--ink);font-weight:600}
+.copy{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 .95rem inherit;font-family:inherit;cursor:pointer}
+@media(max-width:600px){.intro{padding:24px 16px}.bar{padding-left:12px;padding-right:12px}.group>.head{padding-left:14px;padding-right:14px}.opt header{padding-left:14px;padding-right:14px}.picks{margin-left:12px;margin-right:12px}.picksbtn{display:none}}
+main{padding:0 0 60px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap row">
+  <nav class="jump" id="jump" aria-label="Sections"></nav>
+  <a class="picksbtn" href="#picks" id="count">Your choices: 0</a>
+</div></div>
+<main>
+  <div id="groups"></div>
+  <section class="picks" id="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">Your choices</h2>
+    <ul id="summary"></ul>
+    <button type="button" class="copy" id="copy">Copy my choices</button>
+    <span id="copied" role="status"></span>
+  </section>
+</main>
+<script>
+(function () {
+  var OPT = {
+    '1': { dir: 'option1', name: 'Light and simple', c: '#315CFF' },
+    '1.5': { dir: 'option1-5', name: 'Video concept', c: '#0B8F86' },
+    '2': { dir: 'option2', name: 'Cinematic globe', c: '#8C6D32' },
+    '3': { dir: 'option3', name: 'MERITVERSE live', c: '#7955F5' },
+    '4': { dir: 'option4', name: 'The Merit Index', c: '#12805A' }
+  };
+  /* [option, selector, page] */
+  var GROUPS = [
+    ['header', 'Header and menu', 'The top bar with the logo and navigation.', [['1', 'header.nav'], ['1.5', 'header.hdr'], ['2', 'header.nav'], ['3', 'header.top'], ['4', '#hdr']]],
+    ['hero', 'Title section', 'The first thing a visitor sees.', [['1', '.hx'], ['1.5', '.corp'], ['2', 'section.hero'], ['3', '#top'], ['4', '#top']]],
+    ['about', 'About', 'Who Merit Group is.', [['1.5', 'main > section.band', 'about.html'], ['2', '#about'], ['3', '#about'], ['4', '#manifesto']]],
+    ['industries', 'Industries', 'The four industries served.', [['1', '#industries'], ['1.5', 'main > section.band--paper'], ['2', '#industries'], ['3', '#worlds'], ['4', '#industries']]],
+    ['services', 'Services', 'What the company offers.', [['1', '#services'], ['1.5', 'main > section.band:not(.band--paper):not(.cta)'], ['2', '#services'], ['3', '#services'], ['4', '#services']]],
+    ['process', 'Hiring process', 'How recruitment works, step by step.', [['1', '#process'], ['1.5', 'main > section.band', 'how-it-works.html'], ['2', '#process'], ['3', '#process'], ['4', '#process']]],
+    ['employers', 'Call to action', 'The invitation to hire or apply.', [['1', '#employers'], ['1.5', 'main > section.cta'], ['2', 'section.two'], ['3', '#paths'], ['4', '#paths']]],
+    ['contact', 'Contact form', 'Where an employer sends a request.', [['1', '#hire'], ['1.5', 'main > section.band--paper', 'contact.html'], ['2', 'main > section.sec', 'contact.html'], ['4', 'main > section.sec', 'contact/index.html']]],
+    ['footer', 'Footer', 'The bottom of every page.', [['1', 'footer.footer'], ['1.5', 'footer.ftr'], ['2', 'footer.foot'], ['3', 'footer.conn'], ['4', 'footer.ftr']]]
+  ];
+  var KEY = 'merit-compare', picks = {};
+  try { picks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+
+  $('jump').innerHTML = GROUPS.map(function (g, i) { return '<a href="#' + g[0] + '">' + (i + 1) + '. ' + g[1] + '</a>'; }).join('');
+  $('groups').innerHTML = GROUPS.map(function (g, i) {
+    var missing = Object.keys(OPT).filter(function (k) { return !g[3].some(function (v) { return v[0] === k; }); });
+    return '<section class="group" id="' + g[0] + '"><div class="head"><h2>' + (i + 1) + '. ' + g[1] + '</h2><p>' + g[2] + (missing.length ? ' Option ' + missing.join(' and ') + ' has no separate version of this part.' : '') + '</p></div>' +
+      g[3].map(function (v) {
+        var o = OPT[v[0]], src = '/' + o.dir + '/' + (v[2] || 'index.html');
+        return '<article class="opt" style="--c:' + o.c + '" data-g="' + g[0] + '" data-o="' + v[0] + '" data-sel="' + v[1].replace(/"/g, '&quot;') + '" data-src="' + src + '">' +
+          '<header><span class="num">Option ' + v[0] + '</span><span class="name">' + o.name + '</span><span class="acts"><a href="' + src + '" target="_blank" rel="noopener">Open full page ↗</a><button type="button" class="pick" aria-pressed="false">Choose</button></span></header>' +
+          '<div class="view"><div class="wait">Loading preview…</div></div></article>';
+      }).join('') + '</section>';
+  }).join('');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.opt'));
+  var screenH = window.innerHeight;
+
+  /* screen-height units are fixed to the real screen, so a preview can be as tall as its section */
+  function pxHeights(text) { return text.replace(/(-?\d*\.?\d+)(?:s|d|l)?vh\b/g, function (m, n) { return (n * screenH / 100) + 'px'; }); }
+  function freeze(rules) {
+    Array.prototype.forEach.call(rules, function (r) {
+      if (r.style && /\dv?[sdl]?vh\b/.test(r.style.cssText)) r.style.cssText = pxHeights(r.style.cssText);
+      if (r.cssRules) freeze(r.cssRules);
+    });
+  }
+  function show(card, h) {
+    var view = card.querySelector('.view'), f = view.querySelector('iframe');
+    view.style.height = h + 'px';
+    if (f) f.style.height = h + 'px';
+  }
+  /* keep only the wanted section visible inside the preview */
+  function isolate(card, f) {
+    var doc = f.contentDocument, win = f.contentWindow, el = doc && doc.querySelector(card.dataset.sel);
+    if (!el) { card.querySelector('.view').innerHTML = '<div class="wait">Preview unavailable. Use “Open full page”.</div>'; return; }
+    Array.prototype.forEach.call(doc.styleSheets, function (sheet) { try { freeze(sheet.cssRules); } catch (e) {} });
+    Array.prototype.forEach.call(doc.querySelectorAll('[style*="vh"]'), function (n) { n.setAttribute('style', pxHeights(n.getAttribute('style'))); });
+    for (var n = el; n && n !== doc.body; n = n.parentElement) {
+      Array.prototype.forEach.call(n.parentElement.children, function (s) {
+        if (s !== n && !/^(SCRIPT|STYLE|LINK|CANVAS|SVG)$/i.test(s.tagName)) s.style.setProperty('display', 'none', 'important');
+      });
+    }
+    var css = doc.createElement('style');
+    css.textContent = '.optsw{display:none!important}html,body{min-height:0!important;scroll-behavior:auto!important;scroll-padding:0!important}.rv{opacity:1!important;transform:none!important}';
+    doc.head.appendChild(css);
+    win.scrollTo(0, 0);
+    /* sections that animate while you scroll stay one screen tall and scroll inside */
+    var pinned = el.offsetHeight > screenH * 1.3 && Array.prototype.some.call(el.querySelectorAll('*'), function (x) { return win.getComputedStyle(x).position === 'sticky'; });
+    var measure = function () {
+      if (!f.isConnected) return;
+      var r = el.getBoundingClientRect();
+      var h = Math.ceil(r.height + Math.max(0, r.top + win.scrollY));
+      if (h < 20) return;
+      card.h = pinned ? Math.min(h, screenH) : Math.min(h, 9000);
+      show(card, card.h);
+    };
+    [0, 400, 1500, 3500].forEach(function (t) { setTimeout(measure, t); });
+    var wait = card.querySelector('.wait'); if (wait) wait.remove();
+  }
+  function load(card) {
+    var view = card.querySelector('.view');
+    if (view.querySelector('iframe')) return;
+    var f = document.createElement('iframe');
+    f.title = 'Option ' + card.dataset.o + ' preview';
+    f.style.height = screenH + 'px';
+    f.addEventListener('load', function () { setTimeout(function () { if (f.isConnected) isolate(card, f); }, 350); });
+    f.src = card.dataset.src;
+    view.appendChild(f);
+    if (card.h) show(card, card.h);
+  }
+  function unload(card) {
+    var f = card.querySelector('iframe');
+    if (f) { f.remove(); if (!card.querySelector('.wait')) card.querySelector('.view').insertAdjacentHTML('beforeend', '<div class="wait">Loading preview…</div>'); }
+  }
+  cards.forEach(function (c) { show(c, c.dataset.g === 'header' ? 76 : Math.round(screenH * 0.75)); });
+  /* only previews near the screen are running, so the page stays light; their height is kept when they stop */
+  var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) load(e.target); }); }, { rootMargin: '600px 0px' });
+  var far = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) unload(e.target); }); }, { rootMargin: '2600px 0px' });
+  cards.forEach(function (c) { near.observe(c); far.observe(c); });
+
+  function render() {
+    cards.forEach(function (c) {
+      var on = picks[c.dataset.g] === c.dataset.o, b = c.querySelector('.pick');
+      b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Chosen' : 'Choose';
+    });
+    var n = 0;
+    $('summary').innerHTML = GROUPS.map(function (g) {
+      var p = picks[g[0]]; if (p) n++;
+      return '<li class="' + (p ? 'done' : '') + '"><span>' + g[1] + '</span><span>' + (p ? 'Option ' + p + ' · ' + OPT[p].name : 'Not chosen yet') + '</span></li>';
+    }).join('');
+    $('count').textContent = 'Your choices: ' + n + ' of ' + GROUPS.length;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.pick'); if (!b) return;
+    var c = b.closest('.opt');
+    if (picks[c.dataset.g] === c.dataset.o) delete picks[c.dataset.g]; else picks[c.dataset.g] = c.dataset.o;
+    try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (x) {}
+    $('copied').textContent = ''; render();
+  });
+  $('copy').addEventListener('click', function () {
+    var text = 'Merit Group website choices\n' + GROUPS.map(function (g) { var p = picks[g[0]]; return g[1] + ': ' + (p ? 'Option ' + p : 'not chosen'); }).join('\n');
+    var done = function () { $('copied').textContent = ' Copied. Paste it into an email or message.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your choices:', text); });
+    else window.prompt('Copy your choices:', text);
+  });
+  var timer, lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      lastW = window.innerWidth; screenH = window.innerHeight;
+      cards.forEach(function (c) { if (c.querySelector('iframe')) { c.h = 0; unload(c); load(c); } });
+    }, 300);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* Tailwind theme and utilities are available to new components. Preflight (Tailwind's reset) is left
+   out on purpose: it would change the look of the design carried over from the approved site. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../styles/style.css";
+@import "../styles/picks.css";
+@import "../styles/loader.css";
+@import "../styles/select.css";
+@import "../styles/auth.css";
+@import "../styles/account.css";
+
+:root {
+  --head: var(--font-jakarta), system-ui, sans-serif;
+  --body: var(--font-inter), system-ui, sans-serif;
+}

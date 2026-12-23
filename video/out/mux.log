@@ -1,0 +1,52 @@
+ffmpeg version n7.1 Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 10-win32 (GCC) 20220113
+  configuration: --prefix=remotion --target-os=mingw32 --arch=x86_64 --cross-prefix=x86_64-w64-mingw32- --disable-w32threads --disable-os2threads --extra-cflags='-Iremotion/include -Iremotion/include/opus -Iremotion/include/lame -Iremotion/include/vpx' --extra-ldflags=-Lremotion/lib --enable-small --enable-shared --enable-libdav1d --enable-libaom --enable-libzimg --enable-libfdk-aac --disable-static --disable-ffplay --disable-postproc --disable-filters --disable-libxcb --enable-filter=aformat --enable-filter=atrim --enable-filter=acopy --enable-filter=adelay --enable-filter=anullsrc --enable-filter=atempo --enable-filter=apad --enable-filter=amerge --enable-filter=amix --enable-filter=asetrate --enable-filter=asetpts --enable-filter=aresample --enable-filter=concat --enable-filter=loudnorm --enable-filter=colorspace --enable-filter=tinterlace --enable-filter=fieldorder --enable-filter=pan --enable-filter=volume --enable-filter=scale --enable-filter=sine --enable-filter=split --enable-filter=nullsrc --enable-filter=silencedetect --enable-filter=palettegen --enable-filter=paletteuse --enable-filter=zscale --enable-filter=tonemap --enable-filter=copy --disable-doc --disable-debug --enable-gpl --disable-encoders --enable-encoder=opus --enable-encoder=aac --enable-encoder=libfdk_aac --enable-encoder=png --enable-encoder=mjpeg --enable-encoder=pcm_s16le --enable-encoder=pcm_s24le --enable-encoder=libx264 --enable-encoder=libx265 --enable-encoder=libaom_av1 --enable-libvpx --enable-encoder=libvpx_vp8 --enable-encoder=libvpx_vp9 --enable-encoder=gif --enable-encoder=libmp3lame --enable-encoder=libopus --enable-encoder=prores_ks --enable-encoder=rawvideo --enable-encoder=h264_nvenc --enable-encoder=hevc_nvenc --disable-muxers --enable-muxer='webm,opus,mp4,wav,mp3,mov,matroska,hevc,h264,gif,image2,image2pipe,adts,m4a,mpegts,null,avi' --enable-libx264 --enable-libx265 --enable-libmp3lame --enable-zlib --enable-libopus --disable-demuxers --disable-sdl2 --disable-xlib --enable-demuxer='aac,av1,avi,caf,concat,flac,flv,h264,hevc,image2,image2pipe,matroska,mov,mp3,ogg,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_s16be,pcm_s16le,pcm_s24be,pcm_s24le,pcm_s32be,pcm_s32le,pcm_u16be,pcm_u16le,pcm_u24le,pcm_u24be,pcm_u32be,pcm_u32le,wav,gif,hls,m4a,mpeg2_videotoolbox,mpeg4_videotoolbox' --disable-decoders --enable-decoder='aac,ac3,flac,h264,hevc,libvpx_vp8,libvpx_vp9,vp8,vp9,mp3,mpeg4,opus,pcm_u8,pcm_f16le,pcm_f24le,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_s16be,pcm_s16le,pcm_s24be,pcm_s24le,pcm_s32be,pcm_s32le,pcm_s64be,pcm_s64le,pcm_u16be,pcm_u16le,pcm_u24le,pcm_u24be,pcm_u32be,pcm_u32le,prores,theora,vorbis,vp9,mjpeg,gif,png,libdav1d,hls,m4a,rawvideo'
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out/video-silent.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+    comment         : Made with Remotion 4.0.551
+  Duration: 00:00:45.00, start: 0.000000, bitrate: 3441 kb/s
+  Stream #0:0[0x1](und): Video: h264 (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 3438 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+      Side data:
+        ICC Profile
+[aist#1:0/pcm_s16le @ 000001f5a954ee00] Guessed Channel Layout: stereo
+Input #1, wav, from 'public/audio/mix.wav':
+  Duration: 00:00:45.00, bitrate: 1411 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, stereo, s16, 1411 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'out/merit-group-promo.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    comment         : Made with Remotion 4.0.551
+    encoder         : Lavf61.7.100
+  Stream #0:0(und): Video: h264 (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 3438 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+      Side data:
+        ICC Profile
+  Stream #0:1: Audio: aac (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 256 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+frame=  153 fps=0.0 q=-1.0 size=    2560KiB time=00:00:05.15 bitrate=4068.4kbits/s speed=9.91x    frame=  297 fps=289 q=-1.0 size=    6144KiB time=00:00:09.91 bitrate=5076.4kbits/s speed=9.63x    frame=  470 fps=303 q=-1.0 size=    8448KiB time=00:00:15.69 bitrate=4409.0kbits/s speed=10.1x    frame=  595 fps=287 q=-1.0 size=   10240KiB time=00:00:19.89 bitrate=4215.5kbits/s speed=9.61x    frame=  681 fps=263 q=-1.0 size=   11520KiB time=00:00:22.75 bitrate=4147.2kbits/s speed= 8.8x    frame=  753 fps=243 q=-1.0 size=   12544KiB time=00:00:25.19 bitrate=4078.8kbits/s speed=8.12x    frame=  882 fps=243 q=-1.0 size=   14080KiB time=00:00:29.41 bitrate=3920.6kbits/s speed= 8.1x    frame= 1040 fps=251 q=-1.0 size=   16128KiB time=00:00:34.66 bitrate=3811.1kbits/s speed=8.37x    frame= 1138 fps=244 q=-1.0 size=   17664KiB time=00:00:37.98 bitrate=3809.2kbits/s speed=8.15x    frame= 1320 fps=255 q=-1.0 size=   19968KiB time=00:00:44.02 bitrate=3715.6kbits/s speed=8.51x    [mp4 @ 000001f5aba1f400] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001f5ab1c2fc0] video:18888KiB audio:1451KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.234968%
+frame= 1350 fps=253 q=-1.0 Lsize=   20387KiB time=00:00:44.93 bitrate=3716.9kbits/s speed=8.41x    
+[aac @ 000001f5ab702800] Qavg: 1070.247

@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "staffing and recruitment agency",
+ "primary": "Hire talent",
+ "rounds": 3,
+ "start": "2026-12-17T19:50:18.463Z",
+ "by": "gate.mjs --start"
+}

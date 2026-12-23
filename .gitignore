@@ -1,0 +1,5 @@
+node_modules/
+.next/
+*.tsbuildinfo
+**/.taste-skill/chrome*/
+history-backup.bundle

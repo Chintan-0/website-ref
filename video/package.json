@@ -1,0 +1,18 @@
+{
+  "name": "merit-promo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audio": "node scripts/audio.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx MeritPromo out/merit-group-promo.mp4 --codec h264 --crf 18 --browser-executable \"C:/Program Files/Google/Chrome/Application/chrome.exe\""
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.551"
+  }
+}

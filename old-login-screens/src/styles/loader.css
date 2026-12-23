@@ -1,0 +1,27 @@
+/* the gutter is kept and painted navy, so the page does not jump sideways when the scrollbar returns */
+html{scrollbar-gutter:stable}
+html.ld-on{overflow:hidden;background:#07122b}
+.ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(700px 500px at 50% 42%,#12306b,#07122b 70%);transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s}
+.ld--out{transform:translateY(-101%);border-radius:0 0 50% 50% / 0 0 12% 12%}
+.ld__in{display:grid;justify-items:center;transition:opacity .35s,transform .5s}
+.ld--out .ld__in{opacity:0;transform:translateY(40px)}
+.ld__logo{position:relative;width:min(440px,88vw);aspect-ratio:900/519}
+.ld__logo img{position:absolute;inset:0;width:100%;height:100%}
+/* the letter and the drop are split by colour; the other parts are windows onto the full logo */
+.ld__m{animation:ld-rise .9s .1s cubic-bezier(.65,0,.35,1) both}
+.ld__drop{transform-origin:50% 51.3%;animation:ld-drop .8s .75s both}
+.ld__word{clip-path:inset(58.8% 0 18.1% 0);animation:ld-up .6s .95s both}
+.ld__tag{clip-path:inset(82.9% 19.4% 5.6% 20%);animation:ld-up .6s 1.2s both}
+.ld__left{clip-path:inset(82.9% 80.5% 5.6% 11%);transform-origin:18.6% 88%;animation:ld-line .5s 1.55s cubic-bezier(.4,0,.2,1) both}
+.ld__right{clip-path:inset(82.9% 11% 5.6% 80.5%);transform-origin:81.4% 88%;animation:ld-line .5s 1.55s cubic-bezier(.4,0,.2,1) both}
+.ld__under{clip-path:inset(95.8% 0 0 0);transform-origin:50% 98.3%;animation:ld-line 2.2s .15s cubic-bezier(.4,.1,.2,1) both}
+.ld__ring{position:absolute;left:50%;top:calc(51.3% - 10px);width:90px;height:18px;margin-left:-45px;border:2px solid #2f6bff;border-radius:50%;opacity:0;animation:ld-ring .8s 1.25s ease-out forwards}
+@keyframes ld-rise{from{transform:translateY(14px);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@keyframes ld-drop{0%{transform:translateY(-70px) scale(.7,1.2);opacity:0}35%{opacity:1}60%{transform:translateY(0) scale(1.14,.86)}80%{transform:translateY(-6px) scale(.97,1.04)}100%{transform:none;opacity:1}}
+@keyframes ld-ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes ld-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ld-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ld,.ld *{animation:none!important;transition:none!important}.ld__ring{display:none}}
+@media print{.ld{display:none}}
+/* hold the first frame until the logo is ready */
+.ld:not(.ld--go) *{animation-play-state:paused!important}

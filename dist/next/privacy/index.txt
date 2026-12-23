@@ -1,0 +1,84 @@
+1:"$Sreact.fragment"
+3:"/next/_next/static/chunks/12zzghlqdi8c5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+6:"/next/_next/static/chunks/0iaw7givew5zq.js"
+7:I[36852,["$3","$6"],"SiteHeader"]
+13:I[68027,["$3"],"default",1]
+:HL["/next/_next/static/chunks/3cvy41iayxdno.css","style"]
+:HL["/next/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/next/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:T930,(function () {
+  var BASE = "/next";
+  var seen = false, nav = performance.getEntriesByType('navigation')[0], type = nav ? nav.type : 'navigate';
+  var home = location.pathname === BASE + '/';
+  var internal = document.referrer.indexOf(location.origin + BASE + '/') === 0;
+  try { seen = !!sessionStorage.getItem('merit-intro'); sessionStorage.setItem('merit-intro', '1'); } catch (e) {}
+  if (type === 'back_forward') return;
+  if (seen && !(home && (type === 'reload' || !internal))) return;
+  var dir = BASE + '/assets/logo/', full = dir + 'logo-full-dark.png';
+  function part(name, src) { return '<img class="ld__' + name + '" src="' + src + '" alt="">'; }
+  var box = document.createElement('div');
+  box.className = 'ld';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<div class="ld__in"><div class="ld__logo"><span class="ld__ring"></span>' +
+    part('m', dir + 'loader-m.png') + part('drop', dir + 'loader-drop.png') + part('word', full) + part('tag', full) +
+    part('left', full) + part('right', full) + part('under', full) + '</div></div>';
+  document.documentElement.appendChild(box);
+  document.documentElement.classList.add('ld-on');
+  var done = false;
+  function leave() {
+    if (done) return; done = true;
+    box.classList.add('ld--out');
+    document.documentElement.classList.remove('ld-on');
+    setTimeout(function () { box.remove(); }, 800);
+    removeEventListener('keydown', leave);
+  }
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        box.classList.add('ld--go');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(leave, 2500);
+        box.querySelector('.ld__under').addEventListener('animationend', function () { setTimeout(leave, 700); });
+        setTimeout(leave, 6000);
+      });
+    });
+  }
+  var parsed = new Promise(function (ok) { document.addEventListener('DOMContentLoaded', ok); });
+  var picture = Promise.all([].map.call(box.querySelectorAll('img'), function (i) {
+    return i.decode ? i.decode() : new Promise(function (ok) { i.onload = i.onerror = ok; });
+  }));
+  Promise.all([parsed, picture]).then(start, start);
+  setTimeout(start, 2500);
+  box.addEventListener('click', leave);
+  addEventListener('keydown', leave);
+})();f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L11","p":false,"v":null}}]]
+d:[["children",{"s":"privacy","h":512,"d":{"r":"$Le","p":false,"v":"$f"},"c":"$Q10"}]]
+0:{"P":null,"c":["","privacy",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/next/_next/static/chunks/3cvy41iayxdno.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/next/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"ec5Qua_variable _4VqPoG_variable","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"pg pg-404","children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L7",null,{}],["$","main",null,{"id":"main","children":[["$","section",null,{"className":"pagehead","children":["$","div",null,{"className":"wrap","children":[["$","p",null,{"className":"eyebrow eyebrow--teal","children":"Error 404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"lead","children":"The link may be old, or the address was typed wrongly."}]]}]}],["$","section",null,{"className":"band","children":["$","div",null,{"className":"wrap nf","children":["$L8","$L9"]}]}]]}],"$La","$Lb","$Lc"]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}],"p":false,"v":null},"c":"$Qd"},"h":{"r":"$L12","p":false,"v":null}},"m":"$undefined","G":["$13",["$L14"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"spknDduGGyNJyawFldGAv"}
+15:I[22016,["$3","$6"],""]
+16:I[97866,["$3","$6"],"Toaster"]
+17:I[97866,["$3","$6"],"Reveal"]
+18:I[97367,["$3"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:"ViewportBoundary"
+1c:I[97367,["$3"],"$1b"]
+1e:"MetadataBoundary"
+1f:I[97367,["$3"],"$1e"]
+:HL["/next/assets/logo/logo-footer.png","image"]
+8:["$","h2",null,{"children":"Where would you like to go?"}]
+9:["$","p",null,{"children":[["$","$L15",null,{"className":"btn","href":"/","children":"Go to the home page"}]," ",["$","$L15",null,{"className":"btn","href":"/careers","children":"Find a role"}]," ",["$","$L15",null,{"className":"btn","href":"/contact","children":"Hire talent"}]]}]
+a:["$","footer",null,{"className":"ftr","children":[" ",["$","div",null,{"className":"wrap ftr__in","children":[" ",["$","div",null,{"className":"ftr__brand","children":[["$","$L15",null,{"className":"logo","href":"/","children":["$","img",null,{"src":"/next/assets/logo/logo-footer.png","alt":"Merit Group Inc., Excellence Across Industries","width":680,"height":509}]}],["$","p",null,{"className":"ftr__line","children":"Connecting skilled people with the organizations that need them."}],["$","div",null,{"className":"ftr__cta","children":[["$","$L15",null,{"className":"btn","href":"/contact","children":"Hire talent"}],["$","$L15",null,{"className":"btn btn--light","href":"/careers","children":"Find a role"}]]}]]}]," ",["$","nav",null,{"aria-label":"Company","children":[["$","h2",null,{"children":"Company"}],["$","$L15",null,{"href":"/about","children":"About"}],["$","$L15",null,{"href":"/services","children":"Services"}],["$","$L15",null,{"href":"/how-it-works","children":"How it works"}],["$","$L15",null,{"href":"/security","children":"Security"}],["$","$L15",null,{"href":"/contact","children":"Contact"}]]}],["$","nav",null,{"aria-label":"Industries","children":[["$","h2",null,{"children":"Industries"}],["$","$L15",null,{"href":"/technology","children":"Information Technology"}],["$","$L15",null,{"href":"/professional","children":"Professional Services"}],["$","$L15",null,{"href":"/agriculture","children":"Agriculture & Agritech"}],["$","$L15",null,{"href":"/life-sciences","children":"Biomedical & Life Sciences"}],["$","$L15",null,{"href":"/industries","children":"All industries"}]]}],["$","nav",null,{"aria-label":"Candidates & employers","children":[["$","h2",null,{"children":"Candidates & employers"}],["$","$L15",null,{"href":"/careers","children":"Careers"}],["$","$L15",null,{"href":"/portal","children":"Candidate portal"}],["$","$L15",null,{"href":"/admin","children":"Recruiter"}],["$","$L15",null,{"href":"/contact","children":"Hire talent"}],["$","$L15",null,{"href":"/faq","children":"FAQ"}]]}],["$","nav",null,{"aria-label":"Legal","children":[["$","h2",null,{"children":"Legal"}],["$","$L15",null,{"href":"/privacy","children":"Privacy Policy"}],["$","$L15",null,{"href":"/terms","children":"Terms of Use"}],["$","$L15",null,{"href":"/equal-opportunity","children":"Equal Opportunity"}],["$","$L15",null,{"href":"/accessibility","children":"Accessibility"}],["$","$L15",null,{"href":"/credits","children":"Photo credits"}]]}]," "]}]," ",["$","div",null,{"className":"wrap ftr__bottom","children":[["$","p",null,{"children":"© 2026 Merit Group Inc. All rights reserved."}],["$","p",null,{"className":"ftr__note","children":"Review build. Portal, recruiter workspace and emails are a browser-only demo with sample data: nothing is sent or stored on a server."}]]}]," "]}]
+b:["$","$L16",null,{}]
+c:["$","$L17",null,{}]
+e:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+11:["$","$1","c",{"children":[["$","div",null,{"className":"pg pg-privacy","children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L7",null,{}],["$","main",null,{"id":"main","children":[["$","section",null,{"className":"pagehead","children":["$","div",null,{"className":"wrap","children":[["$","p",null,{"className":"eyebrow eyebrow--teal","children":"Legal"}],["$","h1",null,{"children":"Privacy Policy"}],["$","p",null,{"className":"lead","children":"What happens to information you enter on this site."}]]}]}],["$","section",null,{"className":"band","children":["$","div",null,{"className":"wrap doc","children":[["$","p",null,{"className":"draft","children":[["$","b",null,{"children":"Draft for legal review."}]," This wording is a starting point and is not a final policy. Merit Group should have it reviewed before launch."]}],["$","h2",null,{"children":"This review build"}],["$","p",null,{"children":"Applications, job changes and saved jobs are kept in your own browser. They are not sent to Merit Group or stored on a server. Resume files are not read or uploaded."}],["$","h2",null,{"children":"Third parties"}],["$","p",null,{"children":"Fonts are loaded from Google Fonts, so your browser contacts Google when a page loads. The hosting provider keeps standard server logs."}],["$","h2",null,{"children":"The live site"}],["$","p",null,{"children":"Before launch this policy must say what is collected, why, how long it is kept, who it is shared with, and how to ask for access or deletion, including rights under applicable US state privacy laws."}],["$","h2",null,{"children":"Contact"}],["$","p",null,{"children":"Questions about privacy: [company email]."}]]}]}]]}],["$","footer",null,{"className":"ftr","children":[" ",["$","div",null,{"className":"wrap ftr__in","children":[" ",["$","div",null,{"className":"ftr__brand","children":[["$","$L15",null,{"className":"logo","href":"/","children":["$","img",null,{"src":"/next/assets/logo/logo-footer.png","alt":"Merit Group Inc., Excellence Across Industries","width":680,"height":509}]}],["$","p",null,{"className":"ftr__line","children":"Connecting skilled people with the organizations that need them."}],["$","div",null,{"className":"ftr__cta","children":[["$","$L15",null,{"className":"btn","href":"/contact","children":"Hire talent"}],["$","$L15",null,{"className":"btn btn--light","href":"/careers","children":"Find a role"}]]}]]}]," ",["$","nav",null,{"aria-label":"Company","children":[["$","h2",null,{"children":"Company"}],["$","$L15",null,{"href":"/about","children":"About"}],["$","$L15",null,{"href":"/services","children":"Services"}],["$","$L15",null,{"href":"/how-it-works","children":"How it works"}],["$","$L15",null,{"href":"/security","children":"Security"}],["$","$L15",null,{"href":"/contact","children":"Contact"}]]}],["$","nav",null,{"aria-label":"Industries","children":[["$","h2",null,{"children":"Industries"}],["$","$L15",null,{"href":"/technology","children":"Information Technology"}],["$","$L15",null,{"href":"/professional","children":"Professional Services"}],["$","$L15",null,{"href":"/agriculture","children":"Agriculture & Agritech"}],["$","$L15",null,{"href":"/life-sciences","children":"Biomedical & Life Sciences"}],["$","$L15",null,{"href":"/industries","children":"All industries"}]]}],["$","nav",null,{"aria-label":"Candidates & employers","children":[["$","h2",null,{"children":"Candidates & employers"}],["$","$L15",null,{"href":"/careers","children":"Careers"}],["$","$L15",null,{"href":"/portal","children":"Candidate portal"}],["$","$L15",null,{"href":"/admin","children":"Recruiter"}],["$","$L15",null,{"href":"/contact","children":"Hire talent"}],["$","$L15",null,{"href":"/faq","children":"FAQ"}]]}],["$","nav",null,{"aria-label":"Legal","children":[["$","h2",null,{"children":"Legal"}],["$","$L15",null,{"href":"/privacy","children":"Privacy Policy"}],["$","$L15",null,{"href":"/terms","children":"Terms of Use"}],["$","$L15",null,{"href":"/equal-opportunity","children":"Equal Opportunity"}],["$","$L15",null,{"href":"/accessibility","children":"Accessibility"}],["$","$L15",null,{"href":"/credits","children":"Photo credits"}]]}]," "]}]," ",["$","div",null,{"className":"wrap ftr__bottom","children":[["$","p",null,{"children":"© 2026 Merit Group Inc. All rights reserved."}],["$","p",null,{"className":"ftr__note","children":"Review build. Portal, recruiter workspace and emails are a browser-only demo with sample data: nothing is sent or stored on a server."}]]}]," "]}],["$","$L16",null,{}],["$","$L17",null,{}]]}],[["$","script","script-0",{"src":"/next/_next/static/chunks/0iaw7givew5zq.js","async":true,"nonce":"$undefined"}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}]
+12:["$","$1","h",{"children":[null,["$","$L1c",null,{"children":"$L1d"}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+14:["$","link","0",{"rel":"stylesheet","href":"/next/_next/static/chunks/3cvy41iayxdno.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+f:C
+1d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+21:I[27201,["$3"],"IconMark"]
+1a:null
+20:[["$","title","0",{"children":"Privacy Policy | Merit Group Inc."}],["$","meta","1",{"name":"description","content":"Privacy policy draft."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"property":"og:title","content":"Privacy Policy | Merit Group Inc."}],["$","meta","4",{"property":"og:description","content":"Privacy policy draft."}],["$","meta","5",{"property":"og:url","content":"https://merit-group-options.vercel.app/next/privacy/"}],["$","meta","6",{"property":"og:site_name","content":"Merit Group Inc."}],["$","meta","7",{"property":"og:image","content":"https://merit-group-options.vercel.app/next/assets/img/share.jpg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Merit Group Inc., Excellence Across Industries"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Privacy Policy | Merit Group Inc."}],["$","meta","14",{"name":"twitter:description","content":"Privacy policy draft."}],["$","meta","15",{"name":"twitter:image","content":"https://merit-group-options.vercel.app/next/assets/img/share.jpg"}],["$","link","16",{"rel":"icon","href":"/next/assets/logo/favicon.png"}],["$","$L21","17",{}]]

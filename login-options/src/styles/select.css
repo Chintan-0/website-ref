@@ -1,0 +1,28 @@
+/* custom dropdown (components/Select.tsx) */
+.sel{margin-top:6px}
+.sel__btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font:500 1rem var(--body);color:var(--ink);background:#fff;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.sel__btn::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 0;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s,margin .18s}
+.sel__btn[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.sel__btn:hover{border-color:#b9c9ea}
+.sel__btn:focus-visible,.sel__btn[aria-expanded=true]{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgba(47,107,255,.15)}
+.sel__list{position:fixed;inset:auto;margin:0;padding:6px;list-style:none;overflow:auto;overscroll-behavior:contain;scroll-padding:6px;width:max-content;max-width:calc(100vw - 16px);border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 44px rgba(7,18,43,.18),0 4px 12px rgba(7,18,43,.08);font:500 .95rem var(--body);text-align:left}
+/* a slim rounded bar without arrow buttons; the second rule is for Firefox, which lacks the first */
+.sel__list::-webkit-scrollbar{width:10px}
+.sel__list::-webkit-scrollbar-track{margin:8px 0;background:transparent}
+.sel__list::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:10px;background:#c3d0ea content-box}
+@supports not selector(::-webkit-scrollbar){.sel__list{scrollbar-width:thin;scrollbar-color:#c3d0ea transparent}}
+.sel__list:popover-open{animation:sel-in .16s ease-out}
+.sel__list[data-up=true]:popover-open{animation-name:sel-up}
+.sel__list li{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:38px;padding:6px 12px;border-radius:9px;cursor:pointer}
+.sel__list li.is-active{background:#eef3ff;color:#0a3599}
+.sel__list li[aria-selected=true]{font-weight:600;color:#0a3599}
+.sel__list li[aria-selected=true]::after{content:"";flex:none;width:6px;height:11px;margin-top:-3px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (pointer:coarse){.sel__list li{min-height:44px}}
+@keyframes sel-in{from{opacity:0;transform:translateY(-6px)}}
+@keyframes sel-up{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.sel__list:popover-open{animation:none}}
+.search .sel,.corp__search .sel{margin-top:4px}
+.search .sel__btn,.corp__search .sel__btn{border-width:1px}
+.corp__search .sel__btn{border-radius:8px}
+.sort .sel{margin:0}
+.sort .sel__btn{min-height:42px;padding:6px 12px;border-width:1px;font-size:.9rem;min-width:13.5em}
