@@ -15,5 +15,10 @@ Run the commands from D:\Client\Merit.
        npx next dev local-only/old-login-screens -p 8830
    http://localhost:8830/login/   /register/   /forgot-password/   /reset-password/
 
+4. Home page "Featured jobs" section: four layouts and six colours
+   Open local-only/featured-options/index.html in a browser.
+   A job list, B spotlight, C industry tabs, D heading beside the jobs.
+   On the live site: B (spotlight) in Royal blue.
+
 Also here: video, Logo, loader-frames, the master plan PDF, and history-backup.bundle
 (the old Git history from before it was erased).
